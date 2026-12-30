@@ -23,14 +23,13 @@ colors = [
 
 today = date.today()
 
-# Custom CSS
 st.markdown("""
 <style>
 .month-card {
     border-radius: 15px;
     padding: 15px;
     margin-bottom: 20px;
-    background: #ffffff;
+    background: white;
     box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     color: #222;
 }
@@ -71,13 +70,19 @@ for month in range(1, 13):
 
     html = f"""
     <div class="month-card">
-        <div class="month-title" style="background:{color}">
+        <div class="month-title"
+             style="background:{color}">
             {month_name} 2027
         </div>
         <table>
             <tr>
-                <th>Sun</th><th>Mon</th><th>Tue</th>
-                <th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+                <th>Sun</th>
+                <th>Mon</th>
+                <th>Tue</th>
+                <th>Wed</th>
+                <th>Thu</th>
+                <th>Fri</th>
+                <th>Sat</th>
             </tr>
     """
 
@@ -85,6 +90,7 @@ for month in range(1, 13):
         html += "<tr>"
 
         for day_index, day in enumerate(week):
+
             if day == 0:
                 html += "<td></td>"
             else:
@@ -95,7 +101,7 @@ for month in range(1, 13):
                 if day_index in [0, 6]:
                     bg = "#ffeaa7"
 
-                # Highlight current date
+                # Highlight today's date
                 if today == date(2027, month, day):
                     bg = color
                     text_color = "white"
@@ -116,10 +122,17 @@ for month in range(1, 13):
     """
 
     with cols[(month - 1) % 3]:
-        st.markdown(html, unsafe_allow_html=True)
+        st.markdown(
+            html,
+            unsafe_allow_html=True
+        )
 
 st.markdown("---")
-st.markdown(
-    "<h3 style='text-align:center;'>✨ Happy New Year 2027! ✨</h3>",
-    unsafe_allow_html=True
-)
+
+st.markdown("""
+<h3 style='text-align:center;'>
+✨ Happy New Year 2027! ✨
+</h3>
+""", unsafe_allow_html=True)
+
+
